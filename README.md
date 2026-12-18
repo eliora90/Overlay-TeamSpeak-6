@@ -1,4 +1,4 @@
-# Ternion Overlay for TeamSpeak 6
+# Overlay for TeamSpeak 6
 
 **English** · [Русский](README.ru.md)
 
