@@ -3,11 +3,26 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-NATIVE = (ROOT / "src/TernionOverlay/NativeMethods.cs").read_text(encoding="utf-8")
-OVERLAY = (ROOT / "src/TernionOverlay/OverlayForm.cs").read_text(encoding="utf-8")
+NATIVE = (ROOT / "src/TS6Overlay/NativeMethods.cs").read_text(encoding="utf-8")
+OVERLAY = (ROOT / "src/TS6Overlay/OverlayForm.cs").read_text(encoding="utf-8")
+PROGRAM = (ROOT / "src/TS6Overlay/Program.cs").read_text(encoding="utf-8")
 
 
 class FocusSafetyTests(unittest.TestCase):
+    def test_settings_open_keeps_overlay_interactive(self):
+        self.assertIn("settings.Show();", PROGRAM)
+        self.assertNotIn(".ShowDialog(", PROGRAM)
+        self.assertIn("_overlay.SetSettingsOpen(true)", PROGRAM)
+        self.assertIn("_overlay.SetSettingsOpen(false)", PROGRAM)
+        self.assertIn("IsMoveMode => _settingsOpen || !_cfg.Locked", OVERLAY)
+
+    def test_drag_captures_mouse_and_persists_on_drop(self):
+        self.assertIn("Capture = true", OVERLAY)
+        self.assertIn("OnMouseCaptureChanged", OVERLAY)
+        self.assertIn("DragFinished?.Invoke()", OVERLAY)
+        self.assertIn("_overlay.DragFinished += () => ConfigStore.Save(_cfg)", PROGRAM)
+        self.assertIn("IsMoveMode && View.Style.Transparency >= 100", OVERLAY)
+
     def test_noactivate_flag_is_declared(self):
         self.assertIn("WS_EX_NOACTIVATE = 0x08000000", NATIVE)
 

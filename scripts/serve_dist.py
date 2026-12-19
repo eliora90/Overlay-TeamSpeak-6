@@ -4,7 +4,7 @@
 Зачем: `python3 -m http.server` не умеет Range, поэтому оборванная загрузка
 большого EXE начинается с нуля. Здесь поддержаны Range, HEAD и keep-alive.
 
-Запуск:  python3 scripts/serve_dist.py [--root dist] [--port 8132] [--bind 0.0.0.0]
+Запуск:  python3 scripts/serve_dist.py [--root dist] [--port 8132] [--bind 127.0.0.1]
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ class RangeRequestHandler(SimpleHTTPRequestHandler):
     """Статика с корректным Content-Range, чтобы работала докачка (`curl -C -`)."""
 
     protocol_version = "HTTP/1.1"
-    server_version = "TernionFiles/1.0"
+    server_version = "TS6OverlayFiles/1.0"
 
     def send_head(self):
         self._payload_remaining = None  # соединение переиспользуется, сбрасываем прошлое значение
@@ -89,7 +89,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Раздача файлов сборки с поддержкой докачки")
     parser.add_argument("--root", default="dist", help="каталог с файлами")
     parser.add_argument("--port", type=int, default=8132)
-    parser.add_argument("--bind", default="0.0.0.0")
+    parser.add_argument("--bind", default="127.0.0.1")
     args = parser.parse_args()
 
     root = os.path.abspath(args.root)

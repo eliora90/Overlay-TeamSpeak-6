@@ -2,8 +2,8 @@
 from pathlib import Path
 import unittest
 
-SOURCE = (Path(__file__).resolve().parents[1] / "src/TernionOverlay/SettingsForm.cs").read_text()
-LANG = (Path(__file__).resolve().parents[1] / "src/TernionCore/Lang.cs").read_text()
+SOURCE = (Path(__file__).resolve().parents[1] / "src/TS6Overlay/SettingsForm.cs").read_text(encoding="utf-8")
+LANG = (Path(__file__).resolve().parents[1] / "src/TS6Core/Lang.cs").read_text(encoding="utf-8")
 
 
 class SettingsLayoutTests(unittest.TestCase):
@@ -23,10 +23,13 @@ class SettingsLayoutTests(unittest.TestCase):
         self.assertTrue('using var pen = new Pen(Color.White, 1.7f)' in SOURCE,
                         'White symbols should remain legible on blue tiles')
 
-    def test_tall_window_and_short_screen_fallback(self):
-        self.assertIn('Size = new Size(760, 980);', SOURCE)
+    def test_compact_pages_and_short_screen_fallback(self):
+        self.assertIn('Size = new Size(760, 720);', SOURCE)
+        self.assertIn('cards.GroupBy(applicationCards.Contains)', SOURCE)
+        self.assertIn('card.Visible = applicationCards.Contains(card) == application;', SOURCE)
+        self.assertIn('body.AutoScrollPosition = Point.Empty;', SOURCE)
         self.assertIn('body.AutoScroll = true;', SOURCE)
-        self.assertIn('Math.Min(Height, r.Height)', SOURCE)
+        self.assertIn('Math.Min(Height, r.Height - 16)', SOURCE)
 
     def test_reference_uses_airy_light_blue_cards(self):
         self.assertIn('Canvas = Color.FromArgb(239, 247, 255)', SOURCE)
@@ -36,8 +39,10 @@ class SettingsLayoutTests(unittest.TestCase):
     def test_header_shows_application_logo_instead_of_gear(self):
         self.assertIn('using var logo = Icon.ToBitmap();', SOURCE)
         self.assertIn('e.Graphics.DrawImage(logo, new Rectangle(34, 16, 44, 44));', SOURCE)
-        self.assertIn('title.Location = new Point(92, 7)', SOURCE)
-        self.assertIn('subtitle.Location = new Point(94, 39)', SOURCE)
+        self.assertIn('title.Left = 92', SOURCE)
+        self.assertIn('subtitle.Left = 94', SOURCE)
+        self.assertIn('subtitle.Top = title.Bottom', SOURCE)
+        self.assertIn('subtitle.Text = $"v{UpdateChecker.Installed}";', SOURCE)
         self.assertNotIn('TextRenderer.DrawText(e.Graphics, "⚙"', SOURCE)
 
     def test_behavior_switches_use_an_inset_block(self):
@@ -47,16 +52,34 @@ class SettingsLayoutTests(unittest.TestCase):
         self.assertIn('Add(behavior, switches);', SOURCE)
         self.assertNotIn('Add(behavior, box);', SOURCE)
 
-    def test_hotkey_card_uses_three_separated_full_width_rows(self):
-        self.assertIn('var hotkeyRows = new TableLayoutPanel', SOURCE)
-        self.assertIn('Height = 153, ColumnCount = 2, RowCount = 3', SOURCE)
-        self.assertIn('hotkeyRows.RowStyles.Add(new RowStyle(SizeType.Absolute, 51));', SOURCE)
-        self.assertIn('hotkeyRows.Controls.Add(hotkey, 1, 0);', SOURCE)
-        self.assertIn('hotkeyRows.Controls.Add(fontSize, 1, 1);', SOURCE)
-        self.assertIn('hotkeyRows.Controls.Add(width, 1, 2);', SOURCE)
-        self.assertIn('e.Graphics.DrawLine(line, 66, 51, hotkeyRows.Width - 18, 51);', SOURCE)
-        self.assertIn('e.Graphics.DrawLine(line, 66, 102, hotkeyRows.Width - 18, 102);', SOURCE)
-        self.assertNotIn('Add(appearance, Row("settings.hotkey", hotkey));', SOURCE)
+    def test_language_and_actions_remain_visible_on_both_pages(self):
+        self.assertIn('header.Controls.Add(language);', SOURCE)
+        self.assertIn('footer.Controls.Add(save); footer.Controls.Add(cancel);', SOURCE)
+        self.assertIn('footer.Controls.Add(connectionStatus);', SOURCE)
+        self.assertIn('CancelButton = cancel;', SOURCE)
+
+    def test_size_and_hotkey_controls_have_individual_rows(self):
+        self.assertIn('Add(display, Row("settings.fontsize", fontSize));', SOURCE)
+        self.assertIn('Add(display, Row("settings.width", width));', SOURCE)
+        self.assertIn('Add(behavior, Row("settings.hotkey", hotkey));', SOURCE)
+        self.assertIn('Card("section.updates", application: true)', SOURCE)
+
+    def test_check_on_startup_is_opt_in(self):
+        folder = Path(__file__).resolve().parents[1] / "src/TS6Overlay"
+        program = (folder / "Program.cs").read_text(encoding="utf-8")
+        config = (folder / "Config.cs").read_text(encoding="utf-8")
+        self.assertIn("public bool CheckUpdatesOnStartup { get; set; } = false;", config)
+        self.assertIn("if (_cfg.CheckUpdatesOnStartup)", program)
+        self.assertIn("next.CheckUpdatesOnStartup = updates.CheckOnStartup;", SOURCE)
+
+    def test_live_preview_and_save_without_closing(self):
+        self.assertIn("colors.StyleEdited += UpdatePreview;", SOURCE)
+        self.assertIn("PreviewChanged?.Invoke(draft);", SOURCE)
+        self.assertIn("FormClosed += (_, _) => PreviewChanged?.Invoke(null);", SOURCE)
+        save = SOURCE.split("private void Save()", 1)[1].split("internal sealed class PageButton", 1)[0]
+        self.assertIn("cfg = next;", save)
+        self.assertNotIn("DialogResult =", save)
+        self.assertNotIn("Close();", save)
 
     def test_section_icons_are_centered_in_their_tiles(self):
         self.assertIn('var center = new Point(r.X + r.Width / 2, r.Y + r.Height / 2);', SOURCE)

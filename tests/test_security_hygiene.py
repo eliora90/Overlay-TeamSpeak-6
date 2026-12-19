@@ -8,19 +8,22 @@ Two layers:
 * generic shape checks (consumer e-mail domains, non-synthetic GUIDs) that work
   in a fresh clone.
 """
+import os
 from pathlib import Path
 import re
+import struct
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 BLOCKLIST = Path(__file__).resolve().parent / "personal-tokens.txt"
-TRACKED_SOURCES = sorted(
-    list((ROOT / "src").rglob("*.cs")) + list((ROOT / "tests").glob("*.py"))
-    + [ROOT / "README.md", ROOT / "README.ru.md"]
+SOURCE_FILES = sorted(
+    [path for path in (ROOT / "src").rglob("*.cs")
+     if not {"obj", "bin"}.intersection(path.relative_to(ROOT).parts)]
+    + list((ROOT / "tests").glob("*.py")) + list((ROOT / "scripts").glob("*.py"))
 )
-SOURCE_FILES = sorted(list((ROOT / "src").rglob("*.cs")) + list((ROOT / "tests").glob("*.py")))
+TRACKED_SOURCES = SOURCE_FILES + sorted(ROOT.glob("README*.md")) + sorted(ROOT.glob("src/*/*.csproj"))
 
-CONSUMER_MAIL = re.compile(r"@(gmail|googlemail|yandex|ya|mail|inbox|bk|list|outlook|hotmail)\.(ru|com|by|kz)")
+CONSUMER_MAIL = re.compile(r"@(gmail|googlemail|yandex|ya|mail|inbox|bk|list|outlook|hotmail)\.(ru|com|by|kz)", re.I)
 GUID = re.compile(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b")
 URL = re.compile(r"https?://\S+")
 # Public constants from specifications, not service identifiers.
@@ -39,14 +42,54 @@ class SecurityHygieneTests(unittest.TestCase):
         tokens = [t.strip() for t in BLOCKLIST.read_text(encoding="utf-8").splitlines()
                   if t.strip() and not t.startswith("#")]
         for path in TRACKED_SOURCES:
-            text = without_urls(path.read_text(encoding="utf-8"))
+            text = without_urls(path.read_text(encoding="utf-8")).casefold()
             for token in tokens:
-                self.assertNotIn(token, text, f"{token!r} must not appear in {path.name}")
+                self.assertFalse(token.casefold() in text, f"Private data found in {path.name}")
 
     def test_no_consumer_email_addresses(self):
         for path in TRACKED_SOURCES:
-            found = CONSUMER_MAIL.search(without_urls(path.read_text(encoding="utf-8")))
-            self.assertIsNone(found, f"{path.name} must not contain a personal e-mail address")
+            found = CONSUMER_MAIL.search(path.read_text(encoding="utf-8"))
+            self.assertFalse(bool(found), f"{path.name} contains a personal e-mail address")
+
+    def test_no_windows_user_directories(self):
+        for path in TRACKED_SOURCES:
+            found = re.search(r"[a-z]:[\\/]+Users[\\/]+", path.read_text(encoding="utf-8"), re.I)
+            self.assertFalse(bool(found), f"Private profile path in {path.name}")
+
+    def test_release_executable_has_no_profile_paths(self):
+        exe = Path(os.environ.get("TS6_RELEASE_EXE", ROOT / "publish" / "TS6Overlay.exe"))
+        if "TS6_RELEASE_EXE" not in os.environ and not exe.is_file():
+            self.skipTest("publish first or set TS6_RELEASE_EXE to the release artifact")
+        # A compiler may retain the full path of a PDB even when no PDB is distributed.
+        markers = [str(ROOT), "\\Users\\", "/Users/", "/home/"]
+        if BLOCKLIST.exists():
+            markers.extend(t.strip() for t in BLOCKLIST.read_text(encoding="utf-8").splitlines()
+                           if t.strip() and not t.startswith("#"))
+        binary = exe.read_bytes().lower()
+        for marker in markers:
+            for encoding in ("utf-8", "utf-16le"):
+                self.assertFalse(marker.encode(encoding).lower() in binary,
+                                 "Release executable contains private data or a local path")
+
+    def test_docs_images_have_no_exif_or_text_chunks(self):
+        for path in (ROOT / "assets").rglob("*.png"):
+            data = path.read_bytes()
+            self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+            pos = 8
+            while pos < len(data):
+                length, kind = struct.unpack_from(">I4s", data, pos)
+                self.assertNotIn(kind, (b"eXIf", b"tEXt", b"iTXt", b"zTXt"), path.name)
+                pos += length + 12
+            self.assertEqual(pos, len(data))
+
+    def test_local_key_storage_is_user_protected(self):
+        source = (ROOT / "src/TS6Overlay/Config.cs").read_text(encoding="utf-8")
+        self.assertIn("ProtectedData.Protect(", source)
+        self.assertIn("ProtectedData.Unprotect(", source)
+        self.assertIn("DataProtectionScope.CurrentUser", source)
+        self.assertIn("apikey-{port}.bin", source)
+        self.assertNotIn("AppDir", source)
+        self.assertNotIn("File.WriteAllText(file, key)", source)
 
     def test_service_identifiers_stay_obviously_synthetic(self):
         # Documentation legitimately links GitHub attachment UUIDs; only code matters here.
@@ -55,19 +98,23 @@ class SecurityHygieneTests(unittest.TestCase):
                 if value.lower() in KNOWN_PUBLIC_GUIDS:
                     continue
                 distinct = len(set(value.replace("-", "").lower()))
-                self.assertLessEqual(distinct, 6, f"{path.name} contains a realistic GUID: {value}")
+                self.assertLessEqual(distinct, 6, f"{path.name} contains a realistic GUID")
 
     def test_avatar_downloads_are_size_limited(self):
-        source = (ROOT / "src/TernionOverlay/AvatarCache.cs").read_text(encoding="utf-8")
+        source = (ROOT / "src/TS6Overlay/AvatarCache.cs").read_text(encoding="utf-8")
         self.assertIn("private const long MaxAvatarBytes", source)
         self.assertIn("ContentLength", source)
         self.assertIn("ReadAsStreamAsync", source)
 
     def test_avatar_downloads_accept_only_http_and_https(self):
-        source = (ROOT / "src/TernionOverlay/AvatarCache.cs").read_text(encoding="utf-8")
+        source = (ROOT / "src/TS6Overlay/AvatarCache.cs").read_text(encoding="utf-8")
         self.assertIn("Uri.UriSchemeHttps", source)
         self.assertIn("Uri.UriSchemeHttp", source)
         self.assertIn("Uri.TryCreate(url, UriKind.Absolute, out var uri)", source)
+        self.assertIn("AllowAutoRedirect = false", source)
+        self.assertIn("UseCookies = false", source)
+        self.assertIn("uri.IsLoopback", source)
+        self.assertIn("uri.UserInfo", source)
 
 
 if __name__ == "__main__":

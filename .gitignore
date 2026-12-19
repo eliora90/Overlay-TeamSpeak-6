@@ -12,7 +12,11 @@ dist/
 
 # Local configuration / credentials / avatar cache
 config.json
+config.json.tmp
 apikey.txt
+apikey-*.bin
+apikey-*.bin.tmp
+publish/
 avatars/
 *.log
 .env
@@ -30,3 +34,7 @@ Thumbs.db
 
 # Local personal-data blocklist used by tests/test_security_hygiene.py
 tests/personal-tokens.txt
+
+# Local handoff notes, private review, verification workspace and backups
+/START_HERE.ru.md
+/_local/

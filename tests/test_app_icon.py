@@ -1,20 +1,20 @@
-"""Pre-release checks for the unified Ternion icon."""
+"""Pre-release checks for the unified TS6 Overlay icon."""
 from pathlib import Path
 import struct
 import unittest
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECT = ROOT / "src" / "TernionOverlay"
+PROJECT = ROOT / "src" / "TS6Overlay"
 
 
 class AppIconTests(unittest.TestCase):
     def test_icon_tile_uses_approved_blue(self):
-        image = Image.open(ROOT / "assets" / "ternion-icon.png").convert("RGBA")
+        image = Image.open(ROOT / "assets" / "overlay-icon.png").convert("RGBA")
         self.assertEqual(image.getpixel((256, 30)), (12, 74, 160, 255))
 
     def test_icon_contains_windows_sizes(self):
-        data = (PROJECT / "Assets" / "Ternion.ico").read_bytes()
+        data = (PROJECT / "Assets" / "Overlay.ico").read_bytes()
         reserved, icon_type, count = struct.unpack_from("<HHH", data)
         self.assertEqual((reserved, icon_type), (0, 1))
         sizes = set()
@@ -29,8 +29,8 @@ class AppIconTests(unittest.TestCase):
         self.assertIn("d.text((x, y), 'T'", script)
 
     def test_exe_embeds_icon(self):
-        xml = (PROJECT / "TernionOverlay.csproj").read_text()
-        self.assertIn("<ApplicationIcon>Assets/Ternion.ico</ApplicationIcon>", xml)
+        xml = (PROJECT / "TS6Overlay.csproj").read_text()
+        self.assertIn("<ApplicationIcon>Assets/Overlay.ico</ApplicationIcon>", xml)
 
     def test_tray_and_settings_use_embedded_icon(self):
         program = (PROJECT / "Program.cs").read_text()

@@ -1,4 +1,4 @@
-"""Draw a small-size legible Ternion app icon and a multi-resolution Windows ICO.
+"""Draw a small-size legible TS6 Overlay app icon and a multi-resolution Windows ICO.
 
 Run from the repository root: python3 scripts/generate_icon.py
 Requires Pillow and the DejaVu Serif Bold font. The generated assets are committed;
@@ -27,8 +27,8 @@ d.text((x, y), 'T', font=font, fill=white)
 d.rounded_rectangle((645, 555, 723, 697), radius=36, fill=green)
 d.rounded_rectangle((759, 464, 837, 755), radius=36, fill=green)
 
-preview = root / "assets" / "ternion-icon.png"
-ico = root / "src" / "TernionOverlay" / "Assets" / "Ternion.ico"
+preview = root / "assets" / "overlay-icon.png"
+ico = root / "src" / "TS6Overlay" / "Assets" / "Overlay.ico"
 preview.parent.mkdir(parents=True, exist_ok=True)
 ico.parent.mkdir(parents=True, exist_ok=True)
 im.resize((512, 512), Image.Resampling.LANCZOS).save(preview)
