@@ -97,3 +97,31 @@ Before publishing, set the version in `src/Directory.Build.props` and publish a 
 Released under the [MIT License](LICENSE).
 
 The original overlay was built with vibe coding in Hermes Agent (OpenAI ChatGPT 6 Sol + DeepSeek v4 flash 0713). The v1.1.1 update was developed in Codex with ChatGPT 6.3-Astra.
+
+## Support the project
+
+If the overlay helps you and you’d like to say thanks, you can leave a tip. Please check the coin and network before sending.
+
+**ETH · Ethereum**
+
+```
+0xBF7aE1768f20e247A9bC0b0E86Dbc2B4c05f6EBD
+```
+
+**BTC · Bitcoin**
+
+```
+bc1q89lj338xc7m76s92mmem7am0pfa59mchcmu7ze
+```
+
+**TRX · TRON**
+
+```
+TDRiD5UBuSNdTcpq2YUsLY7ap5ePRgQNTd
+```
+
+**BNB · BNB Smart Chain (BSC)**
+
+```
+0xBF7aE1768f20e247A9bC0b0E86Dbc2B4c05f6EBD
+```

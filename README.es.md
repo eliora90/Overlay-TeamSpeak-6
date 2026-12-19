@@ -48,3 +48,31 @@ La conexión a TeamSpeak es local a través de `127.0.0.1`. TS6 Overlay descarga
 [Compilar desde el código fuente (en inglés)](README.md#building-from-source)
 
 La primera versión se creó mediante vibe coding con Hermes Agent (OpenAI ChatGPT 6 Sol + DeepSeek v4 flash 0713). La actualización v1.1.1 se desarrolló en Codex con ChatGPT 6.3-Astra.
+
+## Apoya el proyecto
+
+Si el overlay te resulta útil y quieres dar las gracias, puedes hacer una donación. Comprueba la criptomoneda y la red antes de enviar los fondos.
+
+**ETH · Ethereum**
+
+```
+0xBF7aE1768f20e247A9bC0b0E86Dbc2B4c05f6EBD
+```
+
+**BTC · Bitcoin**
+
+```
+bc1q89lj338xc7m76s92mmem7am0pfa59mchcmu7ze
+```
+
+**TRX · TRON**
+
+```
+TDRiD5UBuSNdTcpq2YUsLY7ap5ePRgQNTd
+```
+
+**BNB · BNB Smart Chain (BSC)**
+
+```
+0xBF7aE1768f20e247A9bC0b0E86Dbc2B4c05f6EBD
+```
