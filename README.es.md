@@ -17,6 +17,8 @@ Compatible con Windows 10 y 11 de 64 bits y con la versión beta del cliente **T
 3. Descarga el EXE desde **Assets**, guárdalo en una carpeta fija y ejecútalo. La versión de Windows incluye .NET. Autoriza **TS6 Overlay** cuando TeamSpeak te lo pida.
 4. Haz clic con el botón derecho en el icono del área de notificación y abre **Settings**. Cada versión nueva se inicia en inglés la primera vez. Elige **Español** en la parte superior y pulsa **Guardar**.
 
+**Mover el panel.** Con los ajustes abiertos, arrastra cualquier nombre en el escritorio para mover toda la lista. La posición se guarda al soltar el botón del ratón. Al cerrar los ajustes se recupera el estado de bloqueo anterior.
+
 Pulsa `Alt+T` o haz doble clic en el icono para mostrar u ocultar el panel. Para cambiarlo de sitio, selecciona **Mover la superposición**, arrastra un nombre y elige **Bloquear la superposición**.
 
 ## Personaliza la superposición
@@ -44,6 +46,8 @@ Pulsa **Buscar actualizaciones** para comparar tu versión con la última versi�
 Si la lista está vacía, revisa el puerto, la autorización y el canal de voz. Con varios servidores conectados se usa la primera conexión. Si el overlay no aparece a pantalla completa, prueba el modo de ventana sin bordes.
 
 La conexión a TeamSpeak es local a través de `127.0.0.1`. TS6 Overlay descarga avatares y consulta GitHub al buscar actualizaciones. No envía telemetría. Los ajustes y la clave están en `%LocalAppData%\TS6Overlay\`. No compartas `apikey-<port>.bin`. Windows protege la clave con tu cuenta de usuario. Al pasar a la versión 1.1.1, es posible que TeamSpeak vuelva a pedirte permiso para TS6 Overlay.
+
+**Cambio a la versión 1.1.1.** Desactiva el inicio automático de la versión anterior y ciérrala desde el área de notificación. Para conservar tus ajustes, copia solo `config.json` del perfil anterior a la nueva carpeta antes del primer inicio.
 
 [Compilar desde el código fuente (en inglés)](README.md#building-from-source)
 

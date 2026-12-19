@@ -17,6 +17,8 @@ Das Overlay läuft unter Windows 10 und 11 x64 und funktioniert mit dem Beta-Cli
 3. Lade die EXE unter **Assets** herunter, lege sie in einem festen Ordner ab und starte sie. Die Windows-Version enthält .NET. Erlaube **TS6 Overlay** den Zugriff, wenn TeamSpeak nachfragt.
 4. Öffne per Rechtsklick auf das Symbol im Infobereich **Settings**. Jeder neue Build startet auf Englisch. Wähle oben **Deutsch** und klicke auf **Speichern**.
 
+**Overlay verschieben.** Ziehe bei geöffneten Einstellungen einen Namen auf dem Bildschirm, um die ganze Liste zu verschieben. Beim Loslassen wird die Position sofort gespeichert. Beim Schließen der Einstellungen gilt wieder die bisherige Sperre.
+
 Mit `Alt+T` oder einem Doppelklick auf das Symbol blendest du das Overlay ein und aus. Wähle **Overlay verschieben**, ziehe eine Namenszeile an die gewünschte Stelle und wähle anschließend **Overlay sperren**.
 
 ## Anzeige und Farben
@@ -44,6 +46,8 @@ Mit **Nach Updates suchen** vergleichst du deine Version mit der aktuellen stabi
 Prüfe bei einer leeren Liste den Port, die Freigabe und den Sprachkanal. Bei mehreren Servern verwendet TS6 Overlay die erste Verbindung. Probiere bei Problemen im Vollbild den randlosen Fenstermodus aus.
 
 Die Verbindung zu TeamSpeak läuft lokal über `127.0.0.1`. TS6 Overlay lädt Avatare und fragt bei einer Update-Suche GitHub ab. Es sendet keine Telemetrie. Einstellungen und Schlüssel liegen in `%LocalAppData%\TS6Overlay\`. Gib `apikey-<port>.bin` niemals weiter. Windows schützt den Schlüssel für dein Benutzerkonto. Beim Umstieg auf v1.1.1 musst du TS6 Overlay möglicherweise erneut in TeamSpeak zulassen.
+
+**Umstieg auf v1.1.1.** Deaktiviere den Autostart der vorherigen Version und beende sie über das Symbol im Infobereich. Wenn du deine Einstellungen behalten möchtest, kopiere vor dem ersten Start nur `config.json` aus dem alten Profil in den neuen Ordner.
 
 [Aus dem Quellcode bauen (Englisch)](README.md#building-from-source)
 

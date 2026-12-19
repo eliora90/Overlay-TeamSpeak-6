@@ -17,12 +17,14 @@ Cet overlay indépendant fonctionne sous Windows 10 et 11 x64 avec la version b�
 3. Téléchargez le fichier EXE dans **Assets**, placez-le dans un dossier permanent et lancez-le. Le programme inclut .NET. Autorisez **TS6 Overlay** lorsque TeamSpeak le demande.
 4. Faites un clic droit sur l’icône dans la zone de notification et ouvrez **Settings**. Chaque nouvelle version démarre en anglais. Choisissez **Français** en haut de la fenêtre, puis **Enregistrer**.
 
+**Déplacer l’overlay.** Gardez les paramètres ouverts et faites glisser un nom sur le bureau pour déplacer toute la liste. La position est enregistrée dès que vous relâchez le bouton de la souris. Fermez les paramètres pour rétablir le mode de verrouillage précédent.
+
 Utilisez `Alt+T` ou double-cliquez sur l’icône pour afficher ou masquer l’overlay. Choisissez **Déplacer la superposition**, faites glisser un nom, puis sélectionnez **Verrouiller la superposition**.
 
 ## Personnaliser l’affichage
 
 - Pour garder l’écran dégagé pendant les silences, choisissez **Seulement ceux qui parlent** et désactivez **Afficher les messages d’état en jeu** sous **Application**.
-- Dans **Superposition**, réglez la taille de police, l’alignement, la largeur et la position des avatars. Dans **Couleurs**, choisissez les couleurs du texte, de la personne qui parle et du fond. Le curseur **Transparence des étiquettes** agit uniquement sur le fond. À 100 %, les noms, cadres, avatars et icônes restent visibles.
+- Dans **Superposition**, réglez la taille de police, l’alignement, la largeur du panneau et la position des avatars. Dans **Couleurs**, choisissez les couleurs du texte, de la personne qui parle et du fond. Le curseur **Transparence des étiquettes** agit uniquement sur le fond. À 100 %, les noms, cadres, avatars et icônes restent visibles.
 - Les changements apparaissent immédiatement dans l’aperçu et dans le jeu. **Enregistrer** laisse la fenêtre ouverte. **Annuler** ou Échap annule les modifications effectuées depuis le dernier enregistrement.
 
 ![Réglages de la superposition en français avec aperçu et couleurs](assets/screenshots/fr-overlay.png)
@@ -44,6 +46,8 @@ Sélectionnez **Vérifier les mises à jour** pour comparer votre version à la 
 Si la liste est vide, vérifiez le port, l’autorisation et le canal vocal. Lors de connexions multiples, TS6 Overlay utilise la première. En cas de problème en plein écran, essayez le mode fenêtré sans bordure.
 
 La connexion à TeamSpeak passe par `127.0.0.1`. TS6 Overlay télécharge les avatars et interroge GitHub lors des vérifications. Aucune télémétrie n’est envoyée. Les réglages et la clé sont dans `%LocalAppData%\TS6Overlay\`. Ne partagez jamais `apikey-<port>.bin`. Windows protège la clé avec votre compte utilisateur. Lors du passage à la version 1.1.1, TeamSpeak peut vous demander d’autoriser à nouveau TS6 Overlay.
+
+**Passage à la version 1.1.1.** Désactivez le démarrage automatique de l’ancienne version, puis quittez-la depuis la zone de notification. Pour conserver vos réglages, copiez uniquement `config.json` de l’ancien profil dans le nouveau dossier avant le premier lancement.
 
 [Compiler le projet (en anglais)](README.md#building-from-source)
 

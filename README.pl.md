@@ -17,12 +17,14 @@ Nakładka działa w systemach Windows 10 i 11 x64 z klientem **TeamSpeak 6.0.0-b
 3. Pobierz plik EXE z sekcji **Assets**, zapisz go w stałym folderze i uruchom. Pakiet zawiera .NET. Gdy TeamSpeak wyświetli prośbę o dostęp, zezwól aplikacji **TS6 Overlay** na połączenie.
 4. Kliknij prawym przyciskiem myszy ikonę w zasobniku systemowym i wybierz **Settings**. Każda nowa wersja uruchamia się najpierw po angielsku. U góry wybierz **Polski** i kliknij **Zapisz**.
 
+**Przenoszenie nakładki.** Przy otwartych ustawieniach przeciągnij dowolny pseudonim na pulpicie, aby przesunąć całą listę. Po zwolnieniu przycisku myszy pozycja zapisze się automatycznie. Po zamknięciu ustawień wróci poprzedni tryb blokady.
+
 Skrót `Alt+T` lub dwukrotne kliknięcie ikony pokazuje i ukrywa panel. Aby go przenieść, wybierz **Przesuń nakładkę**, przeciągnij pasek z pseudonimem i wybierz **Zablokuj nakładkę**.
 
 ## Wygląd i kolory
 
 - Wybierz **Tylko osoby mówiące** i wyłącz **Pokaż komunikaty o stanie w grze** na karcie **Aplikacja**, aby podczas ciszy nic nie zasłaniało gry.
-- Na karcie **Nakładka** ustaw rozmiar czcionki, wyrównanie, szerokość i położenie awatarów. W sekcji **Kolory** zmienisz kolory tekstu, wyróżnienia i tła. Suwak **Przezroczystość etykiet** zmienia tylko tło. Przy 100% nadal widać pseudonimy, ramki, awatary i ikony.
+- Na karcie **Nakładka** ustaw rozmiar czcionki, wyrównanie, szerokość panelu i położenie awatarów. W sekcji **Kolory** zmienisz kolory tekstu, wyróżnienia i tła. Suwak **Przezroczystość etykiet** zmienia tylko tło. Przy 100% nadal widać pseudonimy, ramki, awatary i ikony.
 - Efekty od razu widać w podglądzie i na ekranie gry. Po kliknięciu **Zapisz** okno pozostaje otwarte. **Anuluj** lub Esc cofa tylko zmiany od ostatniego zapisu.
 
 ![Polskie ustawienia nakładki, podgląd i wybór kolorów](assets/screenshots/pl-overlay.png)
@@ -44,6 +46,8 @@ Kliknij **Sprawdź aktualizacje**, aby porównać wersję z najnowszym stabilnym
 Jeśli lista jest pusta, sprawdź port, uprawnienia i kanał. Przy wielu połączeniach TS6 Overlay używa pierwszego. W razie problemów z pełnym ekranem wypróbuj tryb okna bez ramek.
 
 Połączenie z TeamSpeak odbywa się lokalnie przez `127.0.0.1`. TS6 Overlay pobiera awatary i łączy się z GitHubem podczas sprawdzania aktualizacji. Nie wysyła telemetrii. Ustawienia i klucz są w folderze `%LocalAppData%\TS6Overlay\`. Nie udostępniaj pliku `apikey-<port>.bin`. System Windows chroni klucz na koncie użytkownika. Po aktualizacji do wersji 1.1.1 TeamSpeak może ponownie poprosić o zgodę na dostęp dla TS6 Overlay.
+
+**Przejście na wersję 1.1.1.** Wyłącz automatyczne uruchamianie starej wersji i zamknij ją z poziomu zasobnika systemowego. Aby zachować ustawienia, przed pierwszym uruchomieniem skopiuj ze starego profilu do nowego folderu tylko plik `config.json`.
 
 [Kompilacja ze źródeł (po angielsku)](README.md#building-from-source)
 

@@ -19,7 +19,9 @@
 3. Download the EXE from **Assets**, save it in a permanent folder and run it. The Windows build includes .NET. Approve **TS6 Overlay** in TeamSpeak when prompted. No bot or server administrator access is required.
 4. Right-click the TS6 Overlay tray icon and open **Settings**. Each new build starts in English. Pick a language at the top and select **Save** to remember it for that build.
 
-Press `Alt+T` or double-click the tray icon to show or hide the overlay. To reposition it, choose **Move overlay (unlock)** from the tray, drag a visible name, then choose **Lock overlay (click-through)**. With click-through enabled, mouse clicks reach the game.
+**Move the overlay.** With settings open, drag any name on your desktop to move the entire list. Releasing the mouse saves the position immediately, even if you later cancel other edits. Closing settings restores the previous lock mode.
+
+Press `Alt+T` or double-click the tray icon to show or hide the overlay. With settings closed, choose **Move overlay (unlock)** from the tray, drag a visible name, then choose **Lock overlay (click-through)**. With click-through enabled, mouse clicks reach the game.
 
 ## Choose what appears in game
 

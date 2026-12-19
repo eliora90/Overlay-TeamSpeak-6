@@ -17,6 +17,8 @@ TS6 Overlay, Windows 10 ve 11’in 64 bit sürümlerinde **TeamSpeak 6.0.0-beta5
 3. **Assets** bölümünden EXE dosyasını indirin, kalıcı bir klasöre kaydedin ve çalıştırın. Windows sürümüne .NET dahildir. TeamSpeak izin istediğinde **TS6 Overlay** için erişimi onaylayın.
 4. Windows bildirim alanındaki simgeye sağ tıklayıp **Settings** menüsünü açın. Her yeni sürüm ilk kez İngilizce açılır. Üstteki listeden **Türkçe** seçeneğini belirleyip **Kaydet** düğmesine tıklayın.
 
+**Paneli taşıma.** Ayarlar açıkken masaüstündeki bir adı sürükleyerek tüm listeyi taşıyabilirsiniz. Fare düğmesini bıraktığınızda konum kaydedilir. Ayarları kapattığınızda önceki kilit durumu geri yüklenir.
+
 Paneli göstermek veya gizlemek için `Alt+T` tuşlarına basın ya da simgeye çift tıklayın. Konumunu değiştirmek için **Yer paylaşımını taşı** seçeneğini kullanın, bir adı sürükleyin ve **Yer paylaşımını kilitle** seçeneğini seçin.
 
 ## Görünüm ve renkler
@@ -44,6 +46,8 @@ Sürümünüzü GitHub’daki en son kararlı sürümle karşılaştırmak için
 Liste boşsa bağlantı noktasını, erişim iznini ve ses kanalını kontrol edin. Birden fazla sunucuya bağlıysanız ilk bağlantı kullanılır. Tam ekranda gösterge görünmüyorsa kenarlıksız pencere modunu deneyin.
 
 TS6 Overlay, TeamSpeak’e `127.0.0.1` üzerinden bağlanır. Avatarları indirir ve güncellemeleri denetlerken GitHub’a erişir. Telemetri göndermez. Ayarlar ve anahtar `%LocalAppData%\TS6Overlay\` klasöründe saklanır. `apikey-<port>.bin` dosyasını paylaşmayın. Windows anahtarı kullanıcı hesabınızla korur. 1.1.1 sürümüne geçerken TeamSpeak, TS6 Overlay için yeniden izin isteyebilir.
+
+**1.1.1 sürümüne geçiş.** Eski sürümün otomatik başlatma seçeneğini kapatıp bildirim alanındaki simgeden çıkış yapın. Ayarlarınızı korumak için yeni sürümü ilk kez çalıştırmadan önce eski profilden yalnızca `config.json` dosyasını yeni klasöre kopyalayın.
 
 [Kaynak koddan derleme (İngilizce)](README.md#building-from-source)
 
